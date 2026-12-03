@@ -4,7 +4,8 @@
   connection: local
   tasks:
     - name: Include Tasks
-      ansible.builtin.debug: "Index = {{ index }}"
+      ansible.builtin.debug:
+        msg: "Index = {{ index }}"
       loop: "{{ range(0, 20000)|list }}"
       loop_control:
         index_var: index
