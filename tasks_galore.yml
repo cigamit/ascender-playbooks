@@ -1,0 +1,10 @@
+- name: Tasks Galore
+  gather_facts: no
+  hosts: all
+  ansible_connection: local
+  tasks:
+    - name: Include Tasks
+      ansible.builtin.debug: "Index = {{ index }}"
+      loop: "{{ range(0, 20000)|list }}"
+      loop_control:
+        index_var: index
