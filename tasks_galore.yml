@@ -1,7 +1,7 @@
 - name: Tasks Galore
   gather_facts: no
   hosts: all
-  ansible_connection: local
+  connection: local
   tasks:
     - name: Include Tasks
       ansible.builtin.debug: "Index = {{ index }}"
