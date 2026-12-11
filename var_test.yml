@@ -1,0 +1,15 @@
+---
+- hosts: all
+  gather_facts: no
+  connection: local
+  tasks:
+    - name: Print user_var
+      debug:
+        var: user_var
+
+    - name: Show type and json/yaml representation
+      ansible.builtin.debug:
+        msg:
+          - "type={{ user_var | type_debug }}"
+          - "json={{ user_var | to_json }}"
+          - "yaml={{ user_var | to_yaml }}"
